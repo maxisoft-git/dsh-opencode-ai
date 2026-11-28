@@ -67,7 +67,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "0.129.0",
     "openai": "7.19.0",
-    "undici": "7.30.0"
+    "undici": "^7.30.2"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.5",
@@ -200,7 +200,7 @@
     "esbuild": "^0.25.0",
     "immer": "^10.1.1",
     "jsdom": "29.1.1",
-    "katex": "^0.16.47",
+    "katex": "^0.18.2",
     "lightningcss": "^1.32.0",
     "mdast-util-from-markdown": "^2.0.3",
     "mdast-util-gfm": "^3.1.0",
@@ -261,5 +261,8 @@
       "optional": true
     }
   },
-  "types": "./lib/types/index.d.ts"
+  "types": "./lib/types/index.d.ts",
+  "overrides": {
+    "katex": "$katex"
+  }
 }
