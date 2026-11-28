@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode AI",
+    "description": "OpenCode model provider for DeepSeek Harness with its own provider route, quota and usage panel in the right sidebar, and account management. Independent of dsh-opencode-go; API keys live in the credential store and never reach the page."
+  }
+}

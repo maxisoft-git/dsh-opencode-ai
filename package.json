@@ -1,0 +1,144 @@
+{
+  "name": "dsh-opencode-ai",
+  "version": "0.2.0",
+  "description": "OpenCode model provider for DeepSeek Harness with its own provider route and a right-sidebar panel, independent of dsh-opencode-go.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "maxisoft-git",
+    "url": "https://github.com/maxisoft-git"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maxisoft-git/dsh-opencode-ai.git"
+  },
+  "homepage": "https://github.com/maxisoft-git/dsh-opencode-ai#readme",
+  "bugs": {
+    "url": "https://github.com/maxisoft-git/dsh-opencode-ai/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "opencode",
+    "provider",
+    "llm",
+    "model",
+    "sidebar",
+    "panel"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.2.2-rc.1"
+  },
+  "files": [
+    "icon.png",
+    "lib",
+    "cordis.patch.yml",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/*.md",
+    "docs/assets/logo-light.png",
+    "docs/assets/logo-dark.png",
+    "examples",
+    "scripts/licenses",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "assets",
+    "README*.md",
+    "LICENSE",
+    "SECURITY-AUDIT.md",
+    "locale"
+  ],
+  "main": "./lib/index.js",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.129.0",
+    "openai": "7.19.0",
+    "undici": "7.30.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.5",
+    "@deepseek-ai/dsh-api-gateway": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-api-remotes": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-api-settings-controller": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-attachment": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-brand": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-client-locale": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-client-store": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-client-ui-conversation": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-client-ui-model-selection": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-client-ui-renderer": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-credentials": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-fs": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-launch-environment": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-llm": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-settings": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-timeout": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.2.1-rc.5",
+    "@deepseek-ai/dsh-typert-registry": ">=0.2.1-rc.5",
+    "@deepseek-ai/schemastery": ">=3.18.5 <4"
+  },
+  "optionalDependencies": {
+    "@oven/bun-darwin-aarch64": "1.4.4",
+    "@oven/bun-darwin-x64": "1.4.4",
+    "@oven/bun-freebsd-aarch64": "1.4.4",
+    "@oven/bun-freebsd-x64": "1.4.4",
+    "@oven/bun-linux-aarch64": "1.4.4",
+    "@oven/bun-linux-aarch64-android": "1.4.4",
+    "@oven/bun-linux-aarch64-musl": "1.4.4",
+    "@oven/bun-linux-x64": "1.4.4",
+    "@oven/bun-linux-x64-android": "1.4.4",
+    "@oven/bun-linux-x64-musl": "1.4.4",
+    "@oven/bun-windows-aarch64": "1.4.4",
+    "@oven/bun-windows-x64": "1.4.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "compile": "node scripts/build.mjs",
+    "check:dist": "node scripts/build.mjs --check",
+    "check:pack": "node scripts/check-pack.mjs",
+    "check:install:pnpm": "node scripts/check-pnpm-install.mjs",
+    "typecheck": "tsc -p tsconfig.host.json --noEmit && tsc -p tsconfig.client.json --noEmit",
+    "check:hygiene": "node scripts/check-source.mjs",
+    "test": "vitest run",
+    "test:ci": "npm run check:dist && npm test",
+    "prepack": "npm run check:dist",
+    "prepublishOnly": "npm run typecheck && npm run test:ci",
+    "verify:installed": "node --expose-internals scripts/installed-smoke.mjs",
+    "verify:headless": "node scripts/headless-smoke.mjs",
+    "verify": "node scripts/verify-bundle.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "icon": "icon.png"
+}

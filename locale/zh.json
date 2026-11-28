@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode AI",
+    "description": "DeepSeek Harness 的 OpenCode 模型提供商：自带提供商路由、右侧边栏的配额与用量面板、账号管理。不依赖 dsh-opencode-go；API 密钥存放在凭据库中，不会出现在页面上。"
+  }
+}
